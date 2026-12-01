@@ -14,7 +14,19 @@ Responses stream in live. The default model is Claude Opus 5.5; you can switch t
 - `src/taskpane/claude.ts` calls the Claude API from the browser with the official `@anthropic-ai/sdk`. On Opus/Sonnet it turns on the server-side refusal fallback (`fallbacks: "default"`).
 - There is no backend. Your API key is stored in the add-in's `localStorage` on your own device and goes only to `api.anthropic.com`. That's fine for personal use. Before giving this to other people, put a small server in between that holds the key (see "Going further").
 
-## Run it locally
+## Hosted version (normal use)
+
+Every push to `master` builds the add-in and deploys it to GitHub Pages at https://jewaldt27.github.io/outlook-claude/ (workflow: `.github/workflows/pages.yml`). The build also writes `dist/manifest.xml`, a copy of `manifest.xml` whose URLs point at that site. Set the `ADDIN_URL` environment variable to build for a different host.
+
+To install the hosted add-in for your Microsoft 365 account, run `npm run build`, then:
+
+```powershell
+npx -p @microsoft/m365agentstoolkit-cli atk install --xml-path dist\manifest.xml --interactive false
+```
+
+Once it's installed, Outlook loads the add-in from GitHub Pages, so nothing has to run on your PC. To ship a change, push to `master`; Outlook picks up the new version the next time it opens the panel.
+
+## Run it locally (development)
 
 You need Node.js 20 or later and an Anthropic API key from https://console.anthropic.com/.
 
