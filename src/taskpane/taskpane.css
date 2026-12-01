@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f1f1f;
+  --muted: #6b6b6b;
+  --border: #d6d6d6;
+  --accent: #c15f3c;
+  --accent-fg: #ffffff;
+  --surface: #f6f5f3;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1f;
+    --fg: #f0f0f0;
+    --muted: #a8a8a8;
+    --border: #3d3d3d;
+    --surface: #2a2a2a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+h1 { font-size: 18px; margin: 0; color: var(--accent); }
+
+label { display: block; margin: 10px 0 4px; font-weight: 600; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+button.primary {
+  margin-top: 8px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+button.icon { border: none; background: none; font-size: 18px; padding: 2px 6px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+#settings {
+  padding: 8px 12px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+#output-wrap { margin-top: 14px; }
+
+#output {
+  white-space: pre-wrap;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  min-height: 40px;
+  line-height: 1.45;
+}
+
+.muted, .hint { color: var(--muted); font-size: 12px; }
+.error { color: #d13438; }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude for Outlook</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="taskpane.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Claude</h1>
+      <button id="settings-toggle" class="icon" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <section id="settings" hidden>
+      <label for="api-key">Anthropic API key</label>
+      <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-..." />
+      <label for="model">Model</label>
+      <select id="model">
+        <option value="claude-opus-5-5">Claude Opus 5.5</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+      </select>
+      <label for="tone">Writing tone</label>
+      <input id="tone" type="text" placeholder="e.g. friendly and concise" />
+      <button id="save-settings" class="primary">Save</button>
+      <p class="hint">The key is stored only in this add-in's local storage on this device and is sent directly to api.anthropic.com.</p>
+    </section>
+
+    <main id="app">
+      <p id="mode-label" class="muted"></p>
+
+      <div id="read-actions" class="actions" hidden>
+        <button data-action="summarize">Summarize</button>
+        <button data-action="actions">Action items</button>
+        <button data-action="reply">Draft reply</button>
+      </div>
+
+      <div id="compose-actions" class="actions" hidden>
+        <button data-action="improve">Improve draft</button>
+        <button data-action="shorten">Make shorter</button>
+        <button data-action="formal">More formal</button>
+      </div>
+
+      <label for="prompt">Or ask anything about this email</label>
+      <textarea id="prompt" rows="3" placeholder="e.g. What deadline is mentioned?"></textarea>
+      <button id="ask" class="primary">Ask</button>
+
+      <div id="output-wrap" hidden>
+        <div id="output" aria-live="polite"></div>
+        <div id="output-actions" class="actions">
+          <button id="copy">Copy</button>
+          <button id="insert" hidden>Use as reply</button>
+          <button id="replace" hidden>Replace draft</button>
+          <button id="stop" hidden>Stop</button>
+        </div>
+      </div>
+
+      <p id="status" class="muted" role="status"></p>
+    </main>
+  </body>
+</html>
